@@ -13,4 +13,7 @@ public interface IAdvertisementService
     Task<bool> DeleteAdvertisementImageAsync(int advertisementId, int imageId, int advertiserId);
     Task<(List<AdvertisementResponse> Advertisements, int TotalCount)> GetAdvertisementsAsync(int advertiserId, int page, int pageSize);
     Task<List<string>> GetTopAdvertisementImagesAsync();
+
+
+    Task<List<object>> GetAllAdvertisementsWithImagesAsync();
 } 

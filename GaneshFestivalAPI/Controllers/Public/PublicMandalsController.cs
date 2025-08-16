@@ -80,4 +80,19 @@ public class PublicMandalsController : ControllerBase
         var images = await _advertisementService.GetTopAdvertisementImagesAsync();
         return Ok(new { images });
     }
+
+
+    [HttpGet("getalladvertisements")]
+    public async Task<ActionResult<List<object>>> GetAllAdvertisements()
+    {
+        try
+        {
+            var advertisements = await _advertisementService.GetAllAdvertisementsWithImagesAsync();
+            return Ok(advertisements);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { message = "Failed to retrieve advertisements", error = ex.Message });
+        }
+    }
 } 

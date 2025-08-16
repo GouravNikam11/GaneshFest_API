@@ -92,6 +92,20 @@ public class PublicMandalsController : ControllerBase
         var imagePaths = await _advertisementService.GetTopAdvertisementImagesAsync();
         return Ok(imagePaths);
     }
+
+    [HttpGet("advertisements")]
+    public async Task<ActionResult<List<object>>> GetAdvertisements()
+    {
+        try
+        {
+            var advertisements = await _advertisementService.GetAllAdvertisementsWithImagesAsync();
+            return Ok(advertisements);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { message = "Failed to retrieve advertisements", error = ex.Message });
+        }
+    }
 }
 
 public class LikeRequest

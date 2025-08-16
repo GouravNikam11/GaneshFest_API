@@ -232,4 +232,36 @@ public class AdvertisementService : IAdvertisementService
 
         return imagePaths;
     }
+
+    public async Task<List<object>> GetAllAdvertisementsWithImagesAsync()
+    {
+        try
+        {
+            // Fetch all advertisements with their images
+            var advertisements = await _context.Advertisements
+                .Include(a => a.Images)
+                .ToListAsync();
+
+            // Create the result list
+            var result = advertisements.Select(a => new
+            {
+                id = a.AdvertisementId,
+                name = a.AdvertisementName,
+                address = a.Address,
+                images = a.Images.Select(img => img.ImagePath).ToArray()
+            }).ToList<object>();
+
+            // Shuffle the result in memory for random order
+            var random = new Random();
+            var shuffledResult = result.OrderBy(x => random.Next()).ToList();
+
+            return shuffledResult;
+        }
+        catch (Exception ex)
+        {
+            // Log the error (you can inject ILogger if needed)
+            // _logger.LogError(ex, "Error occurred while retrieving advertisements with images: {Message}", ex.Message);
+            throw new InvalidOperationException($"Failed to retrieve advertisements with images: {ex.Message}", ex);
+        }
+    }
 } 
